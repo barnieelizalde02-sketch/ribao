@@ -1,6 +1,7 @@
 <html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>日报 2026-12-19</title><link rel='manifest' href='/manifest.webmanifest'><meta name='theme-color' content='#0f1115'><link rel='icon' href='/icon-192.png'><link rel='alternate' type='application/rss+xml' title='日报 RSS' href='/rss.xml'><style>:root{--bg:#0f1115;--fg:#e6e8ee;--dim:#7b8394;--card:#171b24;--line:#232733;--acc:#8ab4ff;--z:#cbd6ea;--nw:#ff9d4d;--w:#9aa3b5;--ttbg:#22304d;--ttbd:rgba(138,180,255,.55);--ttfg:#a8c4ff}
-body.light{--bg:#f7f8fa;--fg:#1b1f27;--dim:#6b7280;--card:#fff;--line:#e5e7eb;--acc:#2563eb;--z:#374151;--nw:#c2410c;--w:#4b5563;--ttbg:#dbeafe;--ttbd:#93c5fd;--ttfg:#1d4ed8}
+<title>日报 2026-12-19</title><link rel='manifest' href='/manifest.webmanifest'><meta name='theme-color' media='(prefers-color-scheme: dark)' content='#0f1115'><meta name='theme-color' media='(prefers-color-scheme: light)' content='#f7f8fa'><link rel='icon' href='/icon-192.png'><link rel='alternate' type='application/rss+xml' title='日报 RSS' href='/rss.xml'><style>:root{--bg:#0f1115;--fg:#e6e8ee;--dim:#7b8394;--card:#171b24;--line:#232733;--acc:#8ab4ff;--z:#cbd6ea;--nw:#ff9d4d;--w:#9aa3b5;--ttbg:#22304d;--ttbd:rgba(138,180,255,.55);--ttfg:#a8c4ff}
+html.t-light,html.t-light body{--bg:#f7f8fa;--fg:#1b1f27;--dim:#6b7280;--card:#fff;--line:#e5e7eb;--acc:#2563eb;--z:#374151;--nw:#c2410c;--w:#4b5563;--ttbg:#dbeafe;--ttbd:#93c5fd;--ttfg:#1d4ed8}
+@media (prefers-color-scheme: light){ html:not(.t-dark){--bg:#f7f8fa;--fg:#1b1f27;--dim:#6b7280;--card:#fff;--line:#e5e7eb;--acc:#2563eb;--z:#374151;--nw:#c2410c;--w:#4b5563;--ttbg:#dbeafe;--ttbd:#93c5fd;--ttfg:#1d4ed8} }
 body{background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,-apple-system,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;margin:0;padding:16px 14px 48px}
 h1{font-size:20px;margin:10px 0 6px}h2{font-size:16px;margin:26px 0 8px;color:var(--acc);border-left:3px solid var(--acc);padding-left:8px}
 h3{font-size:14px;margin:14px 0 4px;color:var(--acc)}
@@ -37,7 +38,7 @@ padding:0;margin:0;opacity:.95;box-shadow:0 2px 12px rgba(0,0,0,.35);transition:
 #tt svg{display:block;width:24px;height:24px}
 #tt.h{opacity:0;transform:translateY(14px);pointer-events:none}
 .hide{display:none!important}</style>
-<script>try{if(localStorage.zf_light==='1')document.documentElement.className='';}catch(e){}if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
+<script>(function(){try{var v=localStorage.zf_light;if(v==='1')document.documentElement.classList.add('t-light');else if(v==='0')document.documentElement.classList.add('t-dark');}catch(e){}})()</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
 <div class='hd'><div><h1>2026-12-19 日报</h1><div class='meta'>生成于 11:49 <button id='rf'>🔄 刷新数据</button><button id='tg'>🌗 主题</button></div></div><div class='use'><b>LLM 用量</b><br>今日 20 次 · 43.8k<br>本月 48 次 · 110.5k</div></div>
 <div class='sum'><b>今日要点</b><ul><li>Mistral 5 Nano与Flash开放权重</li><li>谷歌Gemini Helium主打高速推理</li><li>Meta推出消费级GPU编程模型</li></ul></div>
 <div id='toc'><a href='#s-ai'>AI 快讯</a><a href='#s-papers'>论文</a><a href='#s-cyber'>网络安全</a><a href='#s-kev'>在野利用</a><a href='#s-gh'>GitHub</a><a href='#s-spot'>现货价</a><a href='#s-mem'>存储动态</a><a href='#s-cfm'>CFM</a><a href='#s-or'>模型定价</a><a href='#s-ar'>归档</a><a href='#s-wk'>周报</a></div>
@@ -208,9 +209,20 @@ padding:0;margin:0;opacity:.95;box-shadow:0 2px 12px rgba(0,0,0,.35);transition:
   }
  }
  var tg=document.getElementById('tg');
- function setTheme(light){ document.body.classList.toggle('light', light); try{localStorage.zf_light=light?'1':'0';}catch(e){} }
- try{ if(localStorage.zf_light==='1') setTheme(true); }catch(e){}
- if(tg) tg.onclick=function(){ setTheme(!document.body.classList.contains('light')); };
+ var _root=document.documentElement;
+ function _apply(v){
+   _root.classList.toggle('t-light', v==='1');
+   _root.classList.toggle('t-dark', v==='0');
+   if(tg) tg.textContent = v==='' ? '🌗 跟随系统' : (v==='1' ? '☀️ 浅色' : '🌙 深色');
+ }
+ var _cur=null; try{ _cur=localStorage.zf_light; }catch(e){}
+ if(_cur==='1'||_cur==='0'){ _apply(_cur); } else if(tg){ tg.textContent='🌗 跟随系统'; }
+ if(tg) tg.onclick=function(){
+   var cur=null; try{ cur=localStorage.zf_light; }catch(e){}
+   var next = (cur==='1') ? '0' : (cur==='0' ? '' : (matchMedia('(prefers-color-scheme: dark)').matches ? '1' : '0'));
+   try{ if(next==='') localStorage.removeItem('zf_light'); else localStorage.zf_light=next; }catch(e){}
+   _apply(next);
+ };
  var q=document.getElementById('q');
  if(q) q.oninput=function(){
    var v=q.value.trim().toLowerCase();
